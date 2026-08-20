@@ -1,0 +1,124 @@
+/* Terminal 1 */
+
+md course
+md course/os
+md course/os/theory
+md course/os/lab
+ls
+cd course
+ls
+cd os
+ls
+cd lab
+md sample
+ls
+md /course/os/lab/sample/RWP
+cd os
+cd sample
+cp `/home/abhij/osl/SampleProgs/fork1.c .
+cp `/home/abhij/osl/SampleProgs/fork2.c .
+cp `/home/abhij/osl/SampleProgs/forkn.c .
+cp `/home/abhij/osl/SampleProgs/forkarray.c .
+cp `/home/abhij/osl/SampleProgs/forkexec.c .
+cp `/home/abhij/osl/SampleProgs/execlp.c .
+cp `/home/abhij/osl/SampleProgs/execvp.c .
+cp `/home/abhij/osl/SampleProgs/signal.c .
+cp `/home/abhij/osl/SampleProgs/pipe.c .
+cp `/home/abhij/osl/SampleProgs/dup.c .
+cp `/home/abhij/osl/SampleProgs/shm.c .
+cp `/home/abhij/osl/SampleProgs/sem.c .
+cp `/home/abhij/osl/SampleProgs/pthread.c .
+cp `/home/abhij/osl/SampleProgs/RWP/dbmgr.c RWP
+cp `/home/abhij/osl/SampleProgs/RWP/makefile RWP/
+cp `/home/abhij/osl/SampleProgs/RWP/reader.c RWP
+cp `/home/abhij/osl/SampleProgs/RWP/writer.c RWP/
+dir
+ls RWP
+cd RWP
+dir
+ls /
+cd
+dir
+exit
+
+
+/* Terminal 1 */
+
+ls
+cd os/lab
+cd course/os/lab
+cp `~/os/pthread.pdf .
+cp `/home/abhij/os/pthread.pdf PTHREAD.pdf
+ls
+prn sample/fork1.c
+
+
+/* Terminal 2 */
+
+ls
+md data
+cd data
+md aa
+md ab
+md ac
+md ad
+md ae
+md af
+md ba
+md bb
+md bc
+md bd
+md be
+md bf
+md ca
+md cb
+md cc
+md cd
+md ce
+md cf
+md da
+md db
+md dc
+md dd
+md de
+md df
+md ea
+md eb
+md ec
+md ed
+md ee
+md ef
+md fa
+md fb
+md fc
+md fd
+md fe
+md ff
+ls
+ls ff/
+
+
+/* Terminal 1 */
+
+cp `/home/abhij/os/tut/contiguous.jpg ff/
+cp `/home/abhij/os/tut/five_lines.jpg ff/
+cp `/home/abhij/os/tut/Dekker.jpg ff/
+cp `/home/abhij/os/tut/RAG.jpg ff/
+
+
+/* Terminal 2 */
+
+ls ff/
+exit
+
+
+/* Terminal 1 */
+
+cp `foosh /
+cd ./.././..
+ls
+cp foosh course/os/foobarsh
+ls course/os/
+cp course/os/foobarsh `barsh
+exit
+

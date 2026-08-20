@@ -1,0 +1,13 @@
+compile: dbmgr.c reader.c writer.c
+	gcc -Wall -o dbmgr dbmgr.c
+	gcc -Wall -o reader reader.c
+	gcc -Wall -o writer writer.c
+
+run: compile
+	./dbmgr create
+	./reader &
+	./writer
+	./dbmgr remove
+
+clean:
+	rm -f dbmgr reader writer

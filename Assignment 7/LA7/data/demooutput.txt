@@ -1,0 +1,251 @@
+$ make genschedule
+gcc -Wall -o genschedule genschedule.c
+$ ./genschedule 16 20 3 5 demofoo.txt demobar.txt
+$ cat demofoo.txt 
+16 3
+ 0  1  2  3  4 12 -1
+ 1  1  2  3  4 -1
+ 2  2  9 11 12 14 -1
+ 3  1  7 11 13 -1
+ 4  0 12 14 -1
+ 5  2 13 -1
+ 6  0 10 13 15 -1
+ 7  2  8 10 12 -1
+ 8  2 12 -1
+ 9  1 11 13 15 -1
+10  1 11 14 -1
+11  1 -1
+12  0 15 -1
+13  1 -1
+14  2 15 -1
+15  1 -1
+$ cat demobar.txt 
+20 5
+ 0  2  3 13 17 -1
+ 1  0  3 17 19 -1
+ 2  1  6 10 15 18 -1
+ 3  4  5 10 13 14 17 19 -1
+ 4  3  7 12 14 -1
+ 5  1 11 18 -1
+ 6  4 10 11 15 17 -1
+ 7  2  8  9 14 -1
+ 8  4  9 13 16 -1
+ 9  0 14 -1
+10  1 11 14 -1
+11  4 -1
+12  1 19 -1
+13  0 14 18 -1
+14  3 15 -1
+15  4 17 19 -1
+16  0 18 -1
+17  1 18 19 -1
+18  3 -1
+19  3 -1
+$ make rundemo
+gcc -Wall -o manufacture manufacture.c -pthread
+./manufacture 2 1 demofoo.txt demobar.txt
+
++++ Foocar
+
+    Dependencies
+     0 ->  2  3  4 12
+     1 ->  2  3  4
+     2 ->  9 11 12 14
+     3 ->  7 11 13
+     4 -> 12 14
+     5 -> 13
+     6 -> 10 13 15
+     7 ->  8 10 12
+     8 -> 12
+     9 -> 11 13 15
+    10 -> 11 14
+    11 ->
+    12 -> 15
+    13 ->
+    14 -> 15
+    15 ->
+
+    Prerequisites
+     0 <-
+     1 <-
+     2 <-  0  1
+     3 <-  0  1
+     4 <-  0  1
+     5 <-
+     6 <-
+     7 <-  3
+     8 <-  7
+     9 <-  2
+    10 <-  6  7
+    11 <-  2  3  9 10
+    12 <-  0  2  4  7  8
+    13 <-  3  5  6  9
+    14 <-  2  4 10
+    15 <-  6  9 12 14
+
+    Worker assignment
+     0 :  4  6 12
+     1 :  0  1  3  9 10 11 13 15
+     2 :  2  5  7  8 14
+
++++ Barcar
+
+    Dependencies
+     0 ->  3 13 17
+     1 ->  3 17 19
+     2 ->  6 10 15 18
+     3 ->  5 10 13 14 17 19
+     4 ->  7 12 14
+     5 -> 11 18
+     6 -> 10 11 15 17
+     7 ->  8  9 14
+     8 ->  9 13 16
+     9 -> 14
+    10 -> 11 14
+    11 ->
+    12 -> 19
+    13 -> 14 18
+    14 -> 15
+    15 -> 17 19
+    16 -> 18
+    17 -> 18 19
+    18 ->
+    19 ->
+
+    Prerequisites
+     0 <-
+     1 <-
+     2 <-
+     3 <-  0  1
+     4 <-
+     5 <-  3
+     6 <-  2
+     7 <-  4
+     8 <-  7
+     9 <-  7  8
+    10 <-  2  3  6
+    11 <-  5  6 10
+    12 <-  4
+    13 <-  0  3  8
+    14 <-  3  4  7  9 10 13
+    15 <-  2  6 14
+    16 <-  8
+    17 <-  0  1  3  6 15
+    18 <-  2  5 13 16 17
+    19 <-  1  3 12 15 17
+
+    Worker assignment
+     0 :  1  9 13 16
+     1 :  2  5 10 12 17
+     2 :  0  7
+     3 :  4 14 18 19
+     4 :  3  6  8 11 15
+
++++ Production of a foocar begins
+
+    WORKER 0  WORKER 1  WORKER 2  WORKER 3  WORKER 4  
+    --------  --------  --------  --------  --------  
+                                  All done            
+    Wait 4                                            
+                                            All done  
+                        Wait 2                        
+              Part 0                                  
+    Wake up   Part 1    Wake up                       
+              Part 3                                  
+              Wait 9                                  
+    Part 4                                            
+    Part 6                                            
+    Wait 12                                           
+              Wake up   Part 2                        
+                        Part 5                        
+              Part 9                                  
+              Wait 10                                 
+              Wake up   Part 7                        
+              Part 10                                 
+              Part 11                                 
+              Part 13                                 
+              Wait 15                                 
+    Wake up             Part 8                        
+                        Part 14                       
+                        All done                      
+    Part 12   Wake up                                 
+    All done                                          
+              Part 15                                 
+              All done                                
+
++++ Production of a barcar begins
+
+    WORKER 0  WORKER 1  WORKER 2  WORKER 3  WORKER 4  
+    --------  --------  --------  --------  --------  
+                                  Part 4              
+                                  Wait 14             
+                        Part 0                        
+                        Part 7                        
+                        All done                      
+              Part 2                                  
+              Wait 5                                  
+                                            Wait 3    
+    Part 1                                  Wake up   
+              Wake up                       Part 3    
+                                            Part 6    
+                                            Part 8    
+              Part 5                                  
+    Part 9                                            
+    Part 13                                           
+              Part 10             Wake up             
+                                            Part 11   
+                                            Wait 15   
+              Part 12                                 
+    Part 16                                           
+    All done                                          
+              Wait 17                                 
+                                  Part 14   Wake up   
+                                  Wait 18             
+              Wake up                       Part 15   
+                                            All done  
+              Part 17             Wake up             
+              All done                                
+                                  Part 18             
+                                  Part 19             
+                                  All done            
+
++++ Production of a foocar begins
+
+    WORKER 0  WORKER 1  WORKER 2  WORKER 3  WORKER 4  
+    --------  --------  --------  --------  --------  
+                        Wait 2                        
+                                            All done  
+              Part 0                                  
+              Part 1    Wake up                       
+              Part 3                                  
+              Wait 9                                  
+              Wake up   Part 2                        
+                        Part 5                        
+                        Part 7                        
+                        Part 8                        
+              Part 9                                  
+              Wait 10                                 
+                        Wait 14                       
+                                  All done            
+    Part 4                                            
+    Part 6    Wake up                                 
+    Part 12                                           
+    All done                                          
+              Part 10   Wake up                       
+                        Part 14                       
+                        All done                      
+              Part 11                                 
+              Part 13                                 
+              Part 15                                 
+              All done                                
+
++++ All productions completed
+
+    WORKER 0  WORKER 1  WORKER 2  WORKER 3  WORKER 4  
+    --------  --------  --------  --------  --------  
+                                  Quit                
+                                            Quit      
+                        Quit                          
+    Quit                                              
+              Quit
+$
